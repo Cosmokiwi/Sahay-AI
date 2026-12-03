@@ -1,0 +1,280 @@
+{
+  "entities": {
+    "GovernmentScheme": {
+      "title": "GovernmentScheme",
+      "description": "An Indian central/state government or custom user-submitted financial assistance scheme stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^[A-Za-z0-9\\-_]+$",
+          "description": "Short unique scheme reference code (e.g., PMVK-MSME, MY-SCHEME-01)."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Official or display title of the scheme."
+        },
+        "shortName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Concise label for cards and references."
+        },
+        "ministry": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Issuing ministry, state department, or sponsoring institution."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Loan", "Capital Subsidy", "Artisan & Vendor", "Credit Guarantee"],
+          "description": "Primary assistance category."
+        },
+        "maxBenefitAmount": {
+          "type": "number",
+          "description": "Maximum financial benefit or loan ceiling in INR."
+        },
+        "maxBenefitDisplay": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Formatted INR benefit ceiling (e.g., ₹10,00,000)."
+        },
+        "subsidyRate": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Subsidy percentage or toolkit/grant summary."
+        },
+        "interestRate": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Applicable interest rate or concession structure."
+        },
+        "collateralRequired": {
+          "type": "boolean",
+          "description": "Whether collateral security is required."
+        },
+        "targetGroups": {
+          "type": "array",
+          "description": "Bounded list (1-12 items) of eligible demographic or trade groups."
+        },
+        "eligibleStates": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Geographic coverage (All India or specific states)."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1200,
+          "description": "Plain-language overview of benefits and target beneficiaries."
+        },
+        "eligibilityRules": {
+          "type": "array",
+          "description": "Bounded list (1-12 items) of key eligibility criteria."
+        },
+        "requiredDocuments": {
+          "type": "array",
+          "description": "Bounded list (1-12 items) of required physical/digital documents."
+        },
+        "portalUrl": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 300,
+          "pattern": "^https?://.+",
+          "description": "Official portal URL."
+        },
+        "portalLabel": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Human-readable portal domain label."
+        },
+        "nodalAgency": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Implementing nodal agency or bank network."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the creator who owns and can edit this scheme record."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["catalog", "custom"],
+          "description": "Whether the scheme was seeded from the central catalog or added by a user."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public", "private"],
+          "description": "Whether the scheme is visible to all website visitors or only its owner."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last modification."
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "shortName",
+        "ministry",
+        "category",
+        "maxBenefitAmount",
+        "maxBenefitDisplay",
+        "subsidyRate",
+        "interestRate",
+        "collateralRequired",
+        "targetGroups",
+        "eligibleStates",
+        "summary",
+        "eligibilityRules",
+        "requiredDocuments",
+        "portalUrl",
+        "portalLabel",
+        "nodalAgency",
+        "ownerId",
+        "source",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EntrepreneurProfileRecord": {
+      "title": "EntrepreneurProfileRecord",
+      "description": "Private entrepreneur eligibility profile stored strictly under the authenticated owner's UID path.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the profile owner."
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Entrepreneur full name."
+        },
+        "casteCategory": {
+          "type": "string",
+          "enum": ["SC", "ST", "OBC", "General", "Minority", "EWS"],
+          "description": "Social or caste category."
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["Female", "Male", "Other"],
+          "description": "Gender selection."
+        },
+        "occupation": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Primary occupation or trade."
+        },
+        "annualIncome": {
+          "type": "number",
+          "description": "Annual household income in INR."
+        },
+        "state": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Indian state or union territory."
+        },
+        "district": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "District name."
+        },
+        "areaType": {
+          "type": "string",
+          "enum": ["Rural", "Urban"],
+          "description": "Urban or Rural location classification."
+        },
+        "businessStage": {
+          "type": "string",
+          "enum": ["Idea", "New Enterprise", "Existing MSME"],
+          "description": "Current enterprise maturity stage."
+        },
+        "fundingNeeded": {
+          "type": "number",
+          "description": "Requested funding amount in INR."
+        },
+        "businessRequirement": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000,
+          "description": "Business requirement summary."
+        },
+        "hasUdyam": {
+          "type": "boolean",
+          "description": "Whether the applicant holds Udyam registration."
+        },
+        "hasCasteCertificate": {
+          "type": "boolean",
+          "description": "Whether the applicant holds a valid category certificate."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "fullName",
+        "casteCategory",
+        "gender",
+        "occupation",
+        "annualIncome",
+        "state",
+        "district",
+        "areaType",
+        "businessStage",
+        "fundingNeeded",
+        "businessRequirement",
+        "hasUdyam",
+        "hasCasteCertificate",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/schemes/{schemeId}": {
+      "schema": { "$ref": "#/entities/GovernmentScheme" },
+      "description": "Stores central government schemes and user-submitted schemes. Public schemes are discoverable; private schemes and all write/delete operations are restricted to the verified owner or admin."
+    },
+    "/users/{userId}/profile/{profileId}": {
+      "schema": { "$ref": "#/entities/EntrepreneurProfileRecord" },
+      "description": "Stores each authenticated entrepreneur's private eligibility profile strictly isolated by owner UID."
+    }
+  }
+}

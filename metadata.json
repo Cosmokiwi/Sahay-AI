@@ -1,0 +1,10 @@
+{
+  "name": "Sahay.ai — Indian Government Scheme & Subsidy Finder",
+  "description": "AI-powered eligibility matcher, multilingual guidance, and real-time application tracking for Indian entrepreneurs accessing government schemes and financial assistance.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

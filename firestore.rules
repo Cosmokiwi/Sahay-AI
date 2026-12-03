@@ -1,0 +1,280 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Primitive Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'th8gamerpro@gmail.com';
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBoundedStringList(arr, maxLen) {
+      return arr is list
+        && arr.size() >= 1
+        && arr.size() <= maxLen
+        && arr[0] is string
+        && arr[0].size() >= 1
+        && arr[0].size() <= 300;
+    }
+
+    // 3. Entity Validation Blueprints (Anti-Update-Gap)
+    function isValidScheme(data) {
+      return data.keys().hasAll([
+          'code',
+          'name',
+          'shortName',
+          'ministry',
+          'category',
+          'maxBenefitAmount',
+          'maxBenefitDisplay',
+          'subsidyRate',
+          'interestRate',
+          'collateralRequired',
+          'targetGroups',
+          'eligibleStates',
+          'summary',
+          'eligibilityRules',
+          'requiredDocuments',
+          'portalUrl',
+          'portalLabel',
+          'nodalAgency',
+          'ownerId',
+          'source',
+          'visibility',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'code',
+          'name',
+          'shortName',
+          'ministry',
+          'category',
+          'maxBenefitAmount',
+          'maxBenefitDisplay',
+          'subsidyRate',
+          'interestRate',
+          'collateralRequired',
+          'targetGroups',
+          'eligibleStates',
+          'summary',
+          'eligibilityRules',
+          'requiredDocuments',
+          'portalUrl',
+          'portalLabel',
+          'nodalAgency',
+          'ownerId',
+          'source',
+          'visibility',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.code is string && data.code.size() >= 2 && data.code.size() <= 32 && data.code.matches('^[A-Za-z0-9\\-_]+$')
+        && data.name is string && data.name.size() >= 3 && data.name.size() <= 160
+        && data.shortName is string && data.shortName.size() >= 2 && data.shortName.size() <= 80
+        && data.ministry is string && data.ministry.size() >= 2 && data.ministry.size() <= 160
+        && data.category in ['Loan', 'Capital Subsidy', 'Artisan & Vendor', 'Credit Guarantee']
+        && data.maxBenefitAmount is number && data.maxBenefitAmount > 0 && data.maxBenefitAmount <= 1000000000
+        && data.maxBenefitDisplay is string && data.maxBenefitDisplay.size() >= 1 && data.maxBenefitDisplay.size() <= 40
+        && data.subsidyRate is string && data.subsidyRate.size() >= 2 && data.subsidyRate.size() <= 160
+        && data.interestRate is string && data.interestRate.size() >= 2 && data.interestRate.size() <= 120
+        && data.collateralRequired is bool
+        && isBoundedStringList(data.targetGroups, 12)
+        && data.eligibleStates is string && data.eligibleStates.size() >= 2 && data.eligibleStates.size() <= 120
+        && data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 1200
+        && isBoundedStringList(data.eligibilityRules, 12)
+        && isBoundedStringList(data.requiredDocuments, 12)
+        && data.portalUrl is string && data.portalUrl.size() >= 8 && data.portalUrl.size() <= 300 && data.portalUrl.matches('^https?://.+')
+        && data.portalLabel is string && data.portalLabel.size() >= 3 && data.portalLabel.size() <= 120
+        && data.nodalAgency is string && data.nodalAgency.size() >= 2 && data.nodalAgency.size() <= 160
+        && isValidId(data.ownerId)
+        && data.source in ['catalog', 'custom']
+        && data.visibility in ['public', 'private']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProfile(data) {
+      return data.keys().hasAll([
+          'ownerId',
+          'fullName',
+          'casteCategory',
+          'gender',
+          'occupation',
+          'annualIncome',
+          'state',
+          'district',
+          'areaType',
+          'businessStage',
+          'fundingNeeded',
+          'businessRequirement',
+          'hasUdyam',
+          'hasCasteCertificate',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'fullName',
+          'casteCategory',
+          'gender',
+          'occupation',
+          'annualIncome',
+          'state',
+          'district',
+          'areaType',
+          'businessStage',
+          'fundingNeeded',
+          'businessRequirement',
+          'hasUdyam',
+          'hasCasteCertificate',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 100
+        && data.casteCategory in ['SC', 'ST', 'OBC', 'General', 'Minority', 'EWS']
+        && data.gender in ['Female', 'Male', 'Other']
+        && data.occupation is string && data.occupation.size() >= 2 && data.occupation.size() <= 120
+        && data.annualIncome is number && data.annualIncome >= 0 && data.annualIncome <= 100000000
+        && data.state is string && data.state.size() >= 2 && data.state.size() <= 80
+        && data.district is string && data.district.size() >= 2 && data.district.size() <= 80
+        && data.areaType in ['Rural', 'Urban']
+        && data.businessStage in ['Idea', 'New Enterprise', 'Existing MSME']
+        && data.fundingNeeded is number && data.fundingNeeded >= 0 && data.fundingNeeded <= 1000000000
+        && data.businessRequirement is string && data.businessRequirement.size() >= 5 && data.businessRequirement.size() <= 1000
+        && data.hasUdyam is bool
+        && data.hasCasteCertificate is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 4. Schemes Collection (Catalog + User Custom Schemes)
+    match /schemes/{schemeId} {
+      allow get: if isValidId(schemeId) && (
+        existing().visibility == 'public' ||
+        (isVerifiedUser() && existing().ownerId == request.auth.uid) ||
+        isAdmin()
+      );
+
+      allow list: if existing().visibility == 'public' ||
+        (isVerifiedUser() && existing().ownerId == request.auth.uid) ||
+        isAdmin();
+
+      allow create: if isVerifiedUser()
+        && isValidId(schemeId)
+        && isValidScheme(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(schemeId)
+        && isValidScheme(incoming())
+        && (existing().ownerId == request.auth.uid || isAdmin())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().source == existing().source
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Toggle visibility
+          incoming().diff(existing()).affectedKeys().hasOnly(['visibility', 'updatedAt']) ||
+          // Action: Edit scheme details
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'code',
+            'name',
+            'shortName',
+            'ministry',
+            'category',
+            'maxBenefitAmount',
+            'maxBenefitDisplay',
+            'subsidyRate',
+            'interestRate',
+            'collateralRequired',
+            'targetGroups',
+            'eligibleStates',
+            'summary',
+            'eligibilityRules',
+            'requiredDocuments',
+            'portalUrl',
+            'portalLabel',
+            'nodalAgency',
+            'visibility',
+            'updatedAt'
+          ])
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(schemeId)
+        && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    // 5. Private Entrepreneur Profiles (PII Isolated by Owner UID)
+    match /users/{userId}/profile/{profileId} {
+      allow get: if isValidId(userId) && isValidId(profileId) && isOwner(userId);
+      allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+
+      allow create: if isValidId(userId)
+        && isValidId(profileId)
+        && isOwner(userId)
+        && isValidProfile(incoming())
+        && incoming().ownerId == userId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isValidId(profileId)
+        && isOwner(userId)
+        && isValidProfile(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'fullName',
+          'casteCategory',
+          'gender',
+          'occupation',
+          'annualIncome',
+          'state',
+          'district',
+          'areaType',
+          'businessStage',
+          'fundingNeeded',
+          'businessRequirement',
+          'hasUdyam',
+          'hasCasteCertificate',
+          'updatedAt'
+        ]);
+
+      allow delete: if isValidId(userId) && isValidId(profileId) && isOwner(userId);
+    }
+  }
+}

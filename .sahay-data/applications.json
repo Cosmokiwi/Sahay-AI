@@ -1,0 +1,134 @@
+[
+  {
+    "id": "app-1",
+    "referenceId": "KVIC-PMEGP-2026-88412",
+    "schemeId": "pmegp",
+    "schemeName": "Prime Minister's Employment Generation Programme (PMEGP)",
+    "nodalAgency": "KVIC / DIC Kanchipuram",
+    "applicantName": "Lakshmi Devi",
+    "requestedAmount": 450000,
+    "estimatedSubsidy": "35% Margin Money (₹1,57,500)",
+    "currentStage": "Bank / Nodal Appraisal",
+    "submittedAt": "2026-11-29T03:51:15.465Z",
+    "updatedAt": "2026-12-02T21:51:15.465Z",
+    "nextMilestone": "DIC Task Force interview & sanction approval",
+    "officerRemark": "Rural SC Women category verified; eligible for 35% subsidy and 5% own contribution.",
+    "documents": [
+      {
+        "name": "Aadhaar & PAN Card",
+        "verified": true,
+        "verifiedAt": "2026-12-01T09:51:15.465Z",
+        "physicalCopyType": "Original Card + Self-Attested Photocopy",
+        "issuingOffice": "UIDAI / Income Tax Dept"
+      },
+      {
+        "name": "Caste / Special Category Certificate",
+        "verified": true,
+        "verifiedAt": "2026-12-01T09:51:15.465Z",
+        "physicalCopyType": "Original SC Certificate + Self-Attested Copy",
+        "issuingOffice": "Tehsildar / Revenue Dept"
+      },
+      {
+        "name": "Detailed Project Report (DPR)",
+        "verified": true,
+        "verifiedAt": "2026-12-02T07:51:15.465Z",
+        "physicalCopyType": "Signed Printed Copy (2 Sets) + Loom Quotations",
+        "issuingOffice": "DIC Kanchipuram / Vendor"
+      },
+      {
+        "name": "Rural Area Certificate",
+        "verified": false,
+        "physicalCopyType": "Signed & Stamped Original Certificate",
+        "issuingOffice": "Gram Panchayat / Block Office"
+      }
+    ],
+    "timeline": [
+      {
+        "id": "ev-101",
+        "stage": "Submitted",
+        "title": "Application Registered on KVIC Portal",
+        "note": "Submitted online via PMEGP e-Portal for handloom jacquard loom expansion.",
+        "timestamp": "2026-11-29T03:51:15.465Z",
+        "actor": "Lakshmi Devi"
+      },
+      {
+        "id": "ev-102",
+        "stage": "Document Verification",
+        "title": "KYC & SC Category Certificate Verified",
+        "note": "District Nodal Officer verified Aadhaar, bank account, and caste certificate.",
+        "timestamp": "2026-12-01T09:51:15.465Z",
+        "actor": "DIC Kanchipuram"
+      },
+      {
+        "id": "ev-103",
+        "stage": "Bank / Nodal Appraisal",
+        "title": "Forwarded to Indian Bank Micro-Credit Desk",
+        "note": "Project viability under review; physical Rural Area Certificate pending submission.",
+        "timestamp": "2026-12-02T21:51:15.465Z",
+        "actor": "KVIC Nodal Desk"
+      }
+    ]
+  },
+  {
+    "id": "app-2",
+    "referenceId": "PMVK-ART-2026-10293",
+    "schemeId": "pm-vishwakarma",
+    "schemeName": "PM Vishwakarma Yojana",
+    "nodalAgency": "District Industries Centre & CSC",
+    "applicantName": "Lakshmi Devi",
+    "requestedAmount": 100000,
+    "estimatedSubsidy": "₹15,000 Toolkit Voucher + 5% Loan",
+    "currentStage": "Document Verification",
+    "submittedAt": "2026-12-01T21:51:15.465Z",
+    "updatedAt": "2026-12-03T01:51:15.465Z",
+    "nextMilestone": "Gram Panchayat trade verification & 5-day skill training slot",
+    "officerRemark": "Weaver trade selected; awaiting physical Panchayat endorsement slip.",
+    "documents": [
+      {
+        "name": "Aadhaar Card (linked to mobile)",
+        "verified": true,
+        "verifiedAt": "2026-12-01T22:51:15.465Z",
+        "physicalCopyType": "Original Card + Biometric e-KYC Slip",
+        "issuingOffice": "UIDAI / CSC"
+      },
+      {
+        "name": "Bank Account Passbook & IFSC",
+        "verified": true,
+        "verifiedAt": "2026-12-02T15:51:15.465Z",
+        "physicalCopyType": "Bank-Stamped Passbook Copy",
+        "issuingOffice": "Home Bank Branch"
+      },
+      {
+        "name": "Ration Card / Family ID",
+        "verified": true,
+        "verifiedAt": "2026-12-02T17:51:15.465Z",
+        "physicalCopyType": "Original Ration Card + Photocopy",
+        "issuingOffice": "State Civil Supplies Dept"
+      },
+      {
+        "name": "Gram Panchayat / ULB Trade Verification",
+        "verified": false,
+        "physicalCopyType": "Signed & Stamped Physical Trade Endorsement",
+        "issuingOffice": "Gram Panchayat Secretary"
+      }
+    ],
+    "timeline": [
+      {
+        "id": "ev-201",
+        "stage": "Submitted",
+        "title": "Enrolled at Common Service Centre (CSC)",
+        "note": "Biometric e-KYC completed for Weaver artisan category.",
+        "timestamp": "2026-12-01T21:51:15.465Z",
+        "actor": "CSC Kanchipuram"
+      },
+      {
+        "id": "ev-202",
+        "stage": "Document Verification",
+        "title": "Bank & Ration Card Matched",
+        "note": "Primary family eligibility confirmed; physical Panchayat verification queued.",
+        "timestamp": "2026-12-03T01:51:15.465Z",
+        "actor": "PMVK State Portal"
+      }
+    ]
+  }
+]
